@@ -1,0 +1,77 @@
+:root {
+    --sky-blue: #00aaff;
+    --light-blue: #e3f2fd;
+    --wa-bg: #e5ddd5; /* Classic WhatsApp chat background */
+    --user-bubble: #dcf8c6;
+    --bot-bubble: #ffffff;
+}
+
+body, html {
+    height: 100%; margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+}
+
+/* Setup Page Styling */
+.container {
+    display: flex; justify-content: center; align-items: center; height: 100vh;
+}
+
+.setup-card {
+    background: white; padding: 40px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    width: 100%; max-width: 400px; text-align: center;
+}
+
+input, textarea {
+    width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd;
+    border-radius: 8px; box-sizing: border-box; font-size: 14px;
+}
+
+textarea { height: 100px; resize: none; }
+
+#start-btn {
+    width: 100%; padding: 12px; background: var(--sky-blue); color: white;
+    border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s;
+}
+
+/* Chat Page Styling */
+.chat-container {
+    display: flex; flex-direction: column; height: 100vh; max-width: 500px; margin: 0 auto;
+    background: var(--wa-bg); border-left: 1px solid #ddd; border-right: 1px solid #ddd;
+}
+
+.chat-header {
+    background: var(--sky-blue); color: white; padding: 15px; display: flex; align-items: center;
+}
+
+.avatar {
+    width: 40px; height: 40px; background: #fff; color: var(--sky-blue);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-weight: bold; margin-right: 15px;
+}
+
+.user-info .status { font-size: 12px; display: block; opacity: 0.8; }
+
+.chat-messages {
+    flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column;
+}
+
+.message {
+    max-width: 75%; padding: 10px 15px; border-radius: 10px; margin-bottom: 10px;
+    font-size: 14px; line-height: 1.4; position: relative;
+}
+
+.bot-msg { align-self: flex-start; background: var(--bot-bubble); }
+.user-msg { align-self: flex-end; background: var(--user-bubble); }
+
+.input-area {
+    background: #f0f0f0; padding: 15px; display: flex; align-items: center;
+}
+
+.input-area input {
+    flex: 1; border: none; padding: 10px 15px; border-radius: 20px; margin-right: 10px;
+}
+
+.input-area button {
+    background: var(--sky-blue); color: white; border: none; width: 40px; height: 40px;
+    border-radius: 50%; cursor: pointer;
+}

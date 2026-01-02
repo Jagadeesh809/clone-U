@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MimicChat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="setup-page" class="container">
+        <div class="setup-card">
+            <div class="header-icon"><i class="fas fa-user-robot"></i></div>
+            <h2>Create Your Mimic</h2>
+            <p>Tell us how you speak so the AI can clone your style.</p>
+            
+            <input type="text" id="name" placeholder="Your Name (e.g., Alex)">
+            <input type="text" id="traits" placeholder="Traits (e.g., uses lowercase, sarcastic, loves emojis)">
+            <textarea id="samples" placeholder="Paste 3-5 examples of your previous texts here..."></textarea>
+            
+            <button onclick="saveProfile()" id="start-btn">Start Chatting</button>
+        </div>
+    </div>
+
+    <div id="chat-page" class="chat-container" style="display: none;">
+        <div class="chat-header">
+            <div class="avatar">M</div>
+            <div class="user-info">
+                <span id="display-name">My Mimic</span>
+                <span class="status">online</span>
+            </div>
+        </div>
+
+        <div id="chat-box" class="chat-messages">
+            <div class="message bot-msg">
+                Hi! I'm your mimic. Once you train me, I'll start talking just like you.
+            </div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="user-msg" placeholder="Type a message..." onkeypress="handleKeyPress(event)">
+            <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script>
+        async function saveProfile() {
+            const name = document.getElementById('name').value;
+            const data = {
+                name: name,
+                traits: document.getElementById('traits').value,
+                samples: document.getElementById('samples').value
+            };
+            
+            if(!name) { alert("Please enter a name"); return; }
+
+            await fetch('/setup', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            });
+
+            document.getElementById('display-name').innerText = name + " (Mimic)";
+            document.getElementById('setup-page').style.display = 'none';
+            document.getElementById('chat-page').style.display = 'flex';
+        }
+
+        function handleKeyPress(e) {
+            if (e.key === 'Enter') sendMessage();
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('user-msg');
+            const box = document.getElementById('chat-box');
+            const msg = input.value.trim();
+            if (!msg) return;
+            
+            box.innerHTML += `<div class="message user-msg">${msg}</div>`;
+            input.value = '';
+            box.scrollTop = box.scrollHeight;
+
+            const response = await fetch('/chat', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({message: msg})
+            });
+            const data = await response.json();
+            
+            box.innerHTML += `<div class="message bot-msg">${data.response}</div>`;
+            box.scrollTop = box.scrollHeight;
+        }
+    </script>
+</body>
+</html>
