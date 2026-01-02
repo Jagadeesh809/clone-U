@@ -1,4 +1,4 @@
-# 🤖 MimicChat: Personal AI Clone
+# AI POWERED VIRTUAL CLONE
 
 MimicChat is a full-stack web application that uses Large Language Models (LLMs) via the **Groq API** to create a digital twin of the user. By providing a few writing samples and personality traits, the AI adapts its tone, slang, and punctuation to chat exactly like you.
 
